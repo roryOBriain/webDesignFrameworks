@@ -2,27 +2,125 @@
 
 /* Your site's design tokens go in an @theme block here, from your own Figma
    variables. That is week 7. Until then this file only imports Tailwind. */
+
+@custom-variant dark ([data-theme="dark"] &);
+
 @theme {
-  /* colours */
-   --color-background: #F8F5EF;
-   --color-link: #574CD6;
-   --color-text1: #11182B;
-   --color-text2: #4D4D4D;
-   --color-lime: #CDFC8A;
-   --color-darkgreen: #032F22;
-   --color-lilac: #D3CCFF;
-   --color-purple: #3A193B;
+/* figma colours */
+  --color-background: #F8F5EF;
+  --color-link: #574CD6;
+  --color-text1: #11182B;
+  --color-text2: #4D4D4D;
+  --color-lime: #CDFC8A;
+  --color-darkgreen: #032F22;
+  --color-lilac: #D3CCFF;
+  --color-purple: #3A193B;
+/* dark */
+  --color-accent: var(--color-darkgreen);
+  --color-border: var(--color-darkgreen);
 
-  /* fonts */
-   --font-display: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
-   --font-sans: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* font from google */
+  --font-sans: "Inter", sans-serif;
 
-   /* text size */
-   --text-display: clamp(2.5rem, 1.6rem + 4vw, 5rem);
-   --text-h2: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
+  /* so it goes text size (px) then line height in (px) converted here https://nekocalc.com/px-to-rem-converter */
+  --text-title: 3.125rem;                 
+  /* 50 60 */
+  --text-title--line-height: 3.75rem;
+
+  --text-heading: 2rem;                   
+  /* 32 40 */
+  --text-heading--line-height: 2.5rem;
+
+  --text-subheading: 1.5rem;              
+  /* 24 28 */
+  --text-subheading--line-height: 1.75rem;
+
+  --text-body: 1.125rem;                  
+  /* 18 24 */
+  --text-body--line-height: 1.5rem;
+
+  --text-body2: 0.875rem;                 
+  /* 14 16 */
+  --text-body2--line-height: 1rem;
+
+  --text-tinytext: 0.75rem;               
+  /* 12 16 */
+  --text-tinytext--line-height: 1rem;
 
 }
-
-:root {
-   --rule: 1.5px;
+/* theme dark mode it basically swaps the colours */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-background: #0E1512;
+  --color-text1: #F0EDE4;
+  --color-text2: #B8B8B8;
+  --color-link: #B3ABFF;
+  --color-lime: #032F22;
+  --color-darkgreen: #CDFC8A;
+  --color-lilac: #3A193B;
+  --color-purple: #D3CCFF;
+  --color-border: #84958B;
 }
+
+/* focus for link wek11 */
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-link);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px var(--color-background);
+  }
+
+  body {
+    @apply bg-background font-sans text-body text-text1;
+  }
+}
+
+/* aaa */
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 md:px-16;
+  }
+
+  .btn {
+    @apply inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-full px-6 py-2 text-body font-medium no-underline hover:underline hover:decoration-2 hover:underline-offset-4 active:brightness-90;
+  }
+
+  .nav-link {
+    @apply inline-flex min-h-12 items-center no-underline decoration-[0.15rem] underline-offset-[0.2rem] hover:underline aria-[current=page]:font-semibold aria-[current=page]:underline;
+  }
+
+  .link {
+    @apply font-bold underline decoration-[0.1em] underline-offset-[0.25em] hover:decoration-[0.18em];
+  }
+
+  .card {
+    @apply flex flex-col items-start gap-5 rounded-lg p-8;
+  }
+
+  .topText {
+    @apply text-body2 font-medium tracking-widest uppercase;
+  }
+
+  .feature {
+    @apply flex items-start gap-5 py-7;
+  }
+
+  .faq {
+    @apply rounded-lg bg-lime text-darkgreen;
+  }
+  .faq-summary {
+    @apply flex min-h-14 cursor-pointer list-none items-center gap-3 px-5 py-3 font-medium;
+  }
+  .faq-chevron {
+    @apply size-5 shrink-0;
+  }
+
+ /* fromwk11 accessibile stuff */
+  .skip-link {
+    @apply absolute top-0 left-[-9999px] z-100 border-2 border-border bg-lime px-4 py-2 font-bold text-darkgreen;
+  }
+  .skip-link:focus {
+    @apply top-4 left-4;
+  }
+}
+

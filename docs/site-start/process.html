@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en-IE">
-  <head>
+<head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>
@@ -8,26 +8,109 @@
     </title>
 
     <link rel="stylesheet" href="assets/app.css" />
-  </head>
-  <body>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+
+    <script src="https://kit.fontawesome.com/82fabeb37e.js" crossorigin="anonymous"></script>
+
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main">skip to main content</a>
+
     <header>
-        <h1>New site</h1>
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="how-it-works.html">How it works</a>
-            <a href="process.html">Process</a>
-        </nav>
+        <div class="container-page flex flex-wrap items-center gap-x-8 gap-y-2 py-4">
+
+            <a href="index.html" class="flex min-h-12 grow items-center gap-3 text-body font-semibold no-underline">
+
+                <svg aria-hidden="true" class="size-8 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3ZM5 13.2V17c0 2 3 4 7 4s7-2 7-4v-3.8L12 17l-7-3.8Z"/></svg>
+            RealCollege
+        </a>
+
+            <nav aria-label="Primary" class="flex flex-wrap items-center gap-x-6 gap-y-1">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="services.html" class="nav-link">All services</a>
+                <a href="resources.html" class="nav-link">Resources</a>
+                <a href="how-it-works.html" class="nav-link">How the site works</a>
+                <a href="process.html" class="nav-link" aria-current="page">Site process</a>
+                <button type="button" data-theme-toggle aria-pressed="false" class="btn border-2 border-border">Dark mode</button>
+
+                <a href="#contact" class="btn rounded-md border-2 border-border bg-lime text-darkgreen">Contact us</a>
+            </nav>
+        </div>
+
     </header>
 
-    <main>
-        <h2>this is the process page</h2>
-        <p>This page explains the process of how to use the College Info Site.</p>
+    <main id="main">
+        <section aria-labelledby="page-title" class="bg-purple text-background">
+
+            <div class="container-page py-16 md:py-18">
+
+                <h1 id="page-title" class="text-title font-semibold tracking-tight">Process of creating the site</h1>
+                <p class="mt-6 max-w-prose">How the site went from a paper sketch to the finished pages.</p>
+
+            </div>
+        </section>
+
+        <section aria-labelledby="sketch-title" class="container-page py-4">
+
+            <h2 id="sketch-title" class="text-heading mt-8 font-semibold">Paper wireframe</h2>
+            <p class="mt-5 max-w-prose">The site was first wireframed on paper in week 6 of the project.</p>
+
+            <img src="images/paperproto.png" alt="wireframe sketches" class="mt-5 w-full max-w-prose">
+
+        </section>
+
+        <section aria-labelledby="design-title" class="container-page py-4">
+
+            <h2 id="design-title" class="text-heading mt-8 font-semibold">Design language</h2>
+
+            <p class="mt-5 max-w-prose">In weeks 7 and 8 the design language of the site was pinned down by looking at the styles of other websites. The site's colourful but simple design was inspired by a corporate style, with extra colours to make it pop.</p>
+
+            <div class="mt-5 flex items-start gap-4">
+                <img src="images/designinspo.png" alt="figjam inspo board" class="w-1/2 object-contain">
+                <img src="images/wireframing.png" alt="figma wireframes" class="w-1/2 object-contain">
+            </div>
+
+        </section>
+
+        <section aria-labelledby="screencast-title" class="container-page py-4 pb-16">
+
+            <h2 id="screencast-title" class="text-heading mt-8 font-semibold">Screencast</h2>
+
+            <p class="mt-5 max-w-prose">The screencast below shows the design process.</p>
+
+            <video src="images/processScreencast.mp4" controls class="mt-5 w-full max-w-prose"></video>
+
+        </section>
+
     </main>
 
-    <footer>
-        <p>Footer</p>
+    <footer id="contact" class="bg-darkgreen text-background">
+
+        <div class="container-page grid grid-cols-1 gap-8 py-12 md:grid-cols-12 md:gap-6">
+            <div class="md:col-span-7">
+                <h2 class="text-subheading font-semibold">Contact us</h2>
+
+                <p class="mt-3">We're here to help you find the right support.</p>
+
+            </div>
+
+            <ul class="space-y-1 md:col-span-5">
+
+                <li><span class="font-semibold">Phone:</span> +353 1 000 1234</li>
+                <li><span class="font-semibold">Email:</span> email@realcollege.edu</li>
+                <li><span class="font-semibold">Visit:</span> 123 RealCollege Building</li>
+                <li><span class="font-semibold">Open:</span> 9:00 - 18:00</li>
+
+            </ul>
+        </div>
+
     </footer>
 
-  </body>
-  
+    <script src="assets/theme.js" defer></script>
+    </body>
 </html>

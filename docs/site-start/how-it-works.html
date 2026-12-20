@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en-IE">
-  <head>
+<head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>
@@ -8,26 +8,97 @@
     </title>
 
     <link rel="stylesheet" href="assets/app.css" />
-  </head>
-  <body>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+
+    <script src="https://kit.fontawesome.com/82fabeb37e.js" crossorigin="anonymous"></script>
+
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main">skip to main content</a>
+
     <header>
-        <h1>New site</h1>
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="how-it-works.html">How it works</a>
-            <a href="process.html">Process</a>
-        </nav>
+        <div class="container-page flex flex-wrap items-center gap-x-8 gap-y-2 py-4">
+
+            <a href="index.html" class="flex min-h-12 grow items-center gap-3 text-body font-semibold no-underline">
+
+                <svg aria-hidden="true" class="size-8 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3ZM5 13.2V17c0 2 3 4 7 4s7-2 7-4v-3.8L12 17l-7-3.8Z"/></svg>
+            RealCollege
+        </a>
+
+            <nav aria-label="Primary" class="flex flex-wrap items-center gap-x-6 gap-y-1">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="services.html" class="nav-link">All services</a>
+                <a href="resources.html" class="nav-link">Resources</a>
+                <a href="how-it-works.html" class="nav-link" aria-current="page">How the site works</a>
+                <a href="process.html" class="nav-link">Site process</a>
+                <button type="button" data-theme-toggle aria-pressed="false" class="btn border-2 border-border">Dark mode</button>
+
+                <a href="#contact" class="btn rounded-md border-2 border-border bg-lime text-darkgreen">Contact us</a>
+            </nav>
+        </div>
+
     </header>
 
-    <main>
-        <h2>This is the How It Works page</h2>
-        <p>This page explains how the College Info Site works.</p>
+    <main id="main">
+        <section aria-labelledby="page-title" class="bg-purple text-background">
+
+            <div class="container-page py-16 md:py-18">
+
+                <h1 id="page-title" class="text-title font-semibold tracking-tight">How the site works</h1>
+                <p class="mt-6 max-w-prose">A short look at the code behind the site.</p>
+
+            </div>
+        </section>
+
+        <section aria-labelledby="code-title" class="container-page py-4">
+
+            <h2 id="code-title" class="text-heading mt-8 font-semibold">The code</h2>
+
+            <p class="mt-5 max-w-prose">The only thing aside from plain HTML and CSS from Tailwind is a JavaScript file for dark mode. Every page shares the same layout with the skip link, header with nav, main body, and footer.</p>
+            <p class="mt-5 max-w-prose">Skip to main content is built in for aria users and the current page is marked in the nav with underline and bold. Aria labelledby is on every main section and links and buttons are large enough to tap / press easily and always have words.</p>
+            <p class="mt-5 max-w-prose">Dark mode button in the nav is switched on and off by the script in "assets/theme.js" that also updates the buttons "aria-pressed" state.</p>
+
+        </section>
+
+        <section aria-labelledby="screencast-title" class="container-page py-4 pb-16">
+
+            <h2 id="screencast-title" class="text-heading mt-8 font-semibold">Screencast</h2>
+
+            <p class="mt-5 max-w-prose">The screencast below shows the dark mode button working &amp; explains it with code</p>
+
+            <video src="images/codeScreencast.mp4" controls class="mt-5 w-full max-w-prose"></video>
+
+        </section>
+
     </main>
 
-    <footer>
-        <p>Footer</p>
+    <footer id="contact" class="bg-darkgreen text-background">
+
+        <div class="container-page grid grid-cols-1 gap-8 py-12 md:grid-cols-12 md:gap-6">
+            <div class="md:col-span-7">
+                <h2 class="text-subheading font-semibold">Contact us</h2>
+
+                <p class="mt-3">We're here to help you find the right support.</p>
+
+            </div>
+
+            <ul class="space-y-1 md:col-span-5">
+
+                <li><span class="font-semibold">Phone:</span> +353 1 000 1234</li>
+                <li><span class="font-semibold">Email:</span> email@realcollege.edu</li>
+                <li><span class="font-semibold">Visit:</span> 123 RealCollege Building</li>
+                <li><span class="font-semibold">Open:</span> 9:00 - 18:00</li>
+
+            </ul>
+        </div>
+
     </footer>
 
-  </body>
-  
+    <script src="assets/theme.js" defer></script>
+    </body>
 </html>
